@@ -60,7 +60,7 @@ b. Default permissions and roles seeder
 ```
 php artisan db:seed --class="Tyondo\Mnara\Database\seeds\MnaraTableSeeder"
 ```
-If your user table already has data, run the second **(option 2)** only.
+If your user table already has data, run the second **(option 2)** only. The seeder assumes that the first user with id of 1 is the administrator. Hence, it gives that user the root privileges (all-access)
 
 ## Error Resolution
 If upon running  `php artisan migrate` you ran to the error below:
