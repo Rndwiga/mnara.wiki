@@ -5,7 +5,7 @@ composer require tyondo/mnara
 ```
 Note:: for nightly releases run
 ```
-composer require gufy/cpanel-whm:dev-master
+composer require tyondo/mnara:dev-master
 ```
 Once this operation is complete, simply add the service provider to your project's `config/app.php` file.
 
