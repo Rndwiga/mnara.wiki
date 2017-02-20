@@ -16,7 +16,7 @@ Facade
 ------
 A facade class is provided, though not required or used in the project. You can run the project without it
 ```php
-'Mnara' => Tyondo\Mnara\MnaraFacade::class,
+'Mnara' => Tyondo\Mnara\Facades\MnaraFacade::class,
 ```
 The package ships with it two(2) route Middleware. You don't need to take action with them since they are auto-loaded.
 
