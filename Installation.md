@@ -28,6 +28,12 @@ routeMiddleware
  'role_mnara' => \Tyondo\Mnara\Middleware\UserHasRole::class,
  'permission_mnara' => \Tyondo\Mnara\Middleware\UserHasPermission::class,
 ```
+Authorization
+--------------------
+If you using Mnara on a fresh laravel installation, you need to run the authentication scaffolding. If not skip this step
+```php
+php artisan make:auth
+```
 Configuration Files
 ----------
 Mnara is a highly configurable package that relies on configuration files for extension. It has two files:
