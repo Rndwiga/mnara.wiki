@@ -10,7 +10,7 @@ The package heavily borrows from the following projects:
 The package follows the FIG standards [**PSR-1**](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-1-basic-coding-standard.md), [**PSR-2**](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md), and [**PSR-4**](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-4-autoloader.md) to ensure a high level of interoperability between shared PHP code. At the moment the package is **not unit tested**, but is planned to be covered later down the road.
 
 [![Author](http://img.shields.io/badge/author-Raphael_Ndwiga-blue.svg?style=flat-square)](https://caffeinated.ninja)
-[![Source](http://img.shields.io/badge/source-tyondo/mnara-blue.svg?style=flat-square)](https://github.com/caffeinated/shinobi)
+[![Source](http://img.shields.io/badge/source-tyondo/mnara-blue.svg?style=flat-square)](https://github.com/Rndwiga/mnara)
 [![License](http://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square)](https://tldrlegal.com/license/mit-license)
 
 Features
