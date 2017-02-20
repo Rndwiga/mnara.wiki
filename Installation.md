@@ -38,8 +38,7 @@ Mnara is a highly configurable package that relies on configuration files for ex
 Publish both the configuration files using the `vendor:publish` Artisan command:
 
 ```
-php artisan vendor:publish --tag=config
-php artisan vendor:publish --tag=config-menu
+php artisan vendor:publish --tag=config --tag=config-menu
 ```
 Migrations
 ----------
@@ -75,6 +74,7 @@ add the following lines to your `app\Providers\AppServiceProvider.php` file
 use Illuminate\Support\Facades\Schema;
 in the boot function() add Schema::defaultStringLength(191);
 ````
+Using your favourite mysql tool, navigate to the connected database and drop the created table. Thereafter re-run the migration
 #####Example AppServiceProvider file
 
 
