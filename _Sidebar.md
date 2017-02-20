@@ -6,7 +6,7 @@
 ---
 
 ##### Reference
-- [Shinobi Trait](Shinobi-Trait)
+- [Mnara Trait](Shinobi-Trait)
 - [Role Permissions](Role-Permissions)
 - [Facade Reference](Facade-Reference)
 - [Template Helpers](Template-Helpers)

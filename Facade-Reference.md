@@ -1,10 +1,10 @@
 The Caffeinated Shinobi package comes with a handy Facade to make checking for roles and permissions easy within your code.
 
-- [`Shinobi::can($permissions)`](#shinobicanpermissions)
-- [`Shinobi::canAtLeast($permissions)`](#shinobicanatleastpermissions)
-- [`Shinobi::isRole($role)`](#shinobiisrolerole)
+- [`Mnara::can($permissions)`](#mnaracanpermissions)
+- [`Mnara::canAtLeast($permissions)`](#mnaracanatleastpermissions)
+- [`Mnara::isRole($role)`](#mnaraisrolerole)
 
-## Shinobi::can($permissions)
+## Mnara::can($permissions)
 Checks if the current user can perform the provided permissions.
 
 ### Parameters
@@ -15,18 +15,18 @@ Checks if the current user can perform the provided permissions.
 
 ### Example
 ```php
-if (Shinobi::can('create.blog.post')) {
+if (Mnara::can('create.blog.post')) {
     // Do whatever
 }
 ```
 
 ```php
-if (Shinobi::can(['access.admin', 'create.blog.post'])) {
+if (Mnara::can(['access.admin', 'create.blog.post'])) {
     // Do whatever
 }
 ```
 
-## Shinobi::canAtLeast($permissions)
+## Mnara::canAtLeast($permissions)
 Checks if the current user can at least perform *one* of the provided permissions.
 
 ### Parameters
@@ -37,12 +37,12 @@ Checks if the current user can at least perform *one* of the provided permission
 
 ### Example
 ```php
-if (Shinobi::canAtLeast(['edit.blog.post', 'create.blog.post'])) {
+if (Mnara::canAtLeast(['edit.blog.post', 'create.blog.post'])) {
     // Can at least do one of the tasks
 }
 ```
 
-## Shinobi::isRole($role)
+## Mnara::isRole($role)
 Checks if the current user has the given role.
 
 ### Parameters
@@ -53,7 +53,7 @@ Checks if the current user has the given role.
 
 ### Example
 ```php
-if (Shinobi::isRole('admin')) {
+if (Mnara::isRole('admin')) {
     // Do whatever
 }
 ```

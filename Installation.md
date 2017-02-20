@@ -63,48 +63,51 @@ Publish both the configuration files using the `vendor:publish` Artisan command:
 php artisan vendor:publish --tag=config
 php artisan vendor:publish --tag=config-menu
 ```
-User Model
-----------
-Mnara ships a user model that can be used for authentication, role and permission management.
+## Error Resolution
+If upon running  `php artisan migrate` you ran to the error below:
+````
+SQLSTATE[42000]: Syntax error or access violation: 1071 Specified key was too long; max key length is 767 bytes (SQL: alter table `users
+  ` add unique `users_email_unique`(`email`))
+````
+add the following lines to your `app\Providers\AppServiceProvider.php` file
 
-To use it, in the file `app/auth.php` change the User Providers list from:
+````
+use Illuminate\Support\Facades\Schema;
+in the boot function() add Schema::defaultStringLength(191);
+````
+#####Example AppServiceProvider file
 
-````
-    'providers' => [
-        'users' => [
-            'driver' => 'eloquent',
-            'model' => App\User::class,
-        ],
-     ]
-````
-to
-````
-    'providers' => [
-        'users' => [
-            'driver' => 'eloquent',
-            'model' => Tyondo\Mnara\Models\User::class,
-        ],
-     ]
-````
 
-However if you prefer to use your user model, you need to import the `MnaraTrait`
-````
-use Tyondo\Mnara\Traits\MnaraTrait;
-````
-and
-````
-use MnaraTrait;
-````
-so that the file looks like
-````
-use Illuminate\Notifications\Notifiable;
-use Illuminate\Foundation\Auth\User as Authenticatable;
+```php
+<?php
 
-use Tyondo\Mnara\Traits\MnaraTrait;
+namespace App\Providers;
 
-class User extends Authenticatable
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Schema;
+
+class AppServiceProvider extends ServiceProvider
 {
-    use Notifiable;
-    use MnaraTrait;
- }
-````
+    /**
+     * Bootstrap any application services.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+        Schema::defaultStringLength(191);
+    }
+
+    /**
+     * Register any application services.
+     *
+     * @return void
+     */
+    public function register()
+    {
+        //
+    }
+}
+
+
+```
