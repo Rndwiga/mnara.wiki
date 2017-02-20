@@ -20,7 +20,7 @@ A facade class is provided, though not required or used in the project. You can 
 ```
 The package ships with it two(2) route Middleware. You don't need to take action with them since they are auto-loaded.
 
-To use the Middleware, just add `roleMnara` or `permissionMnara` to the route
+To use the Middleware, just add `roleMnara` or `permissionMnara` to the route you need them to protect
 
 routeMiddleware
 --------------------
@@ -40,26 +40,71 @@ Seeders
 ----------
 The package comes with two database seeders. 
 
-1. Default database seeder
+a. Default user seeder
 ```
 php artisan db:seed --class="Tyondo\Mnara\Database\seeds\DefaultUser"
 ```
-2. Default permissions and roles seeder
+b. Default permissions and roles seeder
 ```
 php artisan db:seed --class="Tyondo\Mnara\Database\seeds\MnaraTableSeeder"
 ```
 If your user table already has data, run the second **(option 2)** only.
 
-Configurations
+Configuration Files
 ----------
 Mnara is a highly configurable package that relies on configuration files for extension. It has two files:
 
 - base configuration file for the package settings
 - configuration file that handles package navigation
 
-Publish the configuration files using the `vendor:publish` Artisan command:
+Publish both the configuration files using the `vendor:publish` Artisan command:
 
 ```
 php artisan vendor:publish --tag=config
 php artisan vendor:publish --tag=config-menu
 ```
+User Model
+----------
+Mnara ships a user model that can be used for authentication, role and permission management.
+
+To use it, in the file `app/auth.php` change the User Providers list from:
+
+````
+    'providers' => [
+        'users' => [
+            'driver' => 'eloquent',
+            'model' => App\User::class,
+        ],
+     ]
+````
+to
+````
+    'providers' => [
+        'users' => [
+            'driver' => 'eloquent',
+            'model' => Tyondo\Mnara\Models\User::class,
+        ],
+     ]
+````
+
+However if you prefer to use your user model, you need to import the `MnaraTrait`
+````
+use Tyondo\Mnara\Traits\MnaraTrait;
+````
+and
+````
+use MnaraTrait;
+````
+so that the file looks like
+````
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+
+use Tyondo\Mnara\Traits\MnaraTrait;
+
+class User extends Authenticatable
+{
+    use Notifiable;
+    use MnaraTrait;
+ }
+````
