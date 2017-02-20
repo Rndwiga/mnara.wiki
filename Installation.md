@@ -36,6 +36,19 @@ You'll need to run the provided migrations against your database. Publish the mi
 php artisan vendor:publish --provider="Tyondo\Mnara\MnaraServiceProvider" --tag=migrations
 php artisan migrate
 ```
+Configuration Files
+----------
+Mnara is a highly configurable package that relies on configuration files for extension. It has two files:
+
+- base configuration file for the package settings
+- configuration file that handles package navigation
+
+Publish both the configuration files using the `vendor:publish` Artisan command:
+
+```
+php artisan vendor:publish --tag=config
+php artisan vendor:publish --tag=config-menu
+```
 Seeders
 ----------
 The package comes with two database seeders. 
@@ -50,19 +63,6 @@ php artisan db:seed --class="Tyondo\Mnara\Database\seeds\MnaraTableSeeder"
 ```
 If your user table already has data, run the second **(option 2)** only.
 
-Configuration Files
-----------
-Mnara is a highly configurable package that relies on configuration files for extension. It has two files:
-
-- base configuration file for the package settings
-- configuration file that handles package navigation
-
-Publish both the configuration files using the `vendor:publish` Artisan command:
-
-```
-php artisan vendor:publish --tag=config
-php artisan vendor:publish --tag=config-menu
-```
 ## Error Resolution
 If upon running  `php artisan migrate` you ran to the error below:
 ````
