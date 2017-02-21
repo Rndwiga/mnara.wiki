@@ -47,14 +47,14 @@ Mnara is a highly configurable package that relies on configuration files for ex
 Publish both the configuration files using the `vendor:publish` Artisan command:
 
 ```
-php artisan vendor:publish --tag=config --tag=config-menu
+php artisan vendor:publish --tag=config
 ```
 Migrations
 ----------
 You'll need to run the provided migrations against your database. Publish the migration files using the `vendor:publish` Artisan command and run `migrate`:
 
 ```
-php artisan vendor:publish --provider="Tyondo\Mnara\MnaraServiceProvider" --tag=migrations
+php artisan vendor:publish --provider="Tyondo\Mnara\MnaraServiceProvider" --tag=mnara
 php artisan migrate
 ```
 Seeders
