@@ -27,7 +27,7 @@ In your application's **composer.json** file, autoload section, make the package
 Run :
 
 ```
-composer dump-autoload
+composer dump-autoload -o
 ```
 ####Step Seven
 Add the package service provider in your **config/app.php** file
