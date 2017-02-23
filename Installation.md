@@ -63,7 +63,7 @@ The package comes with two database seeders.
 
 a. Default user seeder
 ```
-php artisan db:seed --class="Tyondo\Mnara\Database\seeds\DefaultUser"
+php artisan db:seed --class="Tyondo\Mnara\Database\seeds\UsersTableSeeder"
 ```
 b. Default permissions and roles seeder
 ```
